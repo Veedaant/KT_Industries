@@ -224,7 +224,7 @@ export function Timeline() {
       target: ref,
       offset: ["start end", "center center"],
     }),
-    [i, set] = useState(2);
+    [i, set] = useState(0);
   return (
     <section ref={ref}>
       <small>Our process</small>
