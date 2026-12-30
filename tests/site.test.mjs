@@ -88,3 +88,58 @@ test("Anonymous visitors cannot read or edit enquiries", async () => {
     401,
   );
 });
+
+test("The tyre follows scroll to the footer and respects motion preferences", async () => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const wheel = page.locator(".traveller");
+  const image = wheel.locator("img");
+  assert.equal(
+    await image.evaluate((el) => getComputedStyle(el).animationName),
+    "none",
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const pause = page.getByLabel("Pause tyre animation");
+  await pause.click();
+  assert.equal(
+    await image.evaluate((el) => getComputedStyle(el).animationPlayState),
+    "paused",
+  );
+  await page.getByLabel("Resume tyre animation").click();
+  assert.equal(
+    await image.evaluate((el) => getComputedStyle(el).animationPlayState),
+    "running",
+  );
+  for (const width of [1440, 375]) {
+    await page.setViewportSize({ width, height: 850 });
+    const sample = async (y) =>
+      page.evaluate(async (y) => {
+        window.scrollTo({ top: y, behavior: "instant" });
+        await new Promise((resolve) =>
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => requestAnimationFrame(resolve)),
+          ),
+        );
+        const wheel = document.querySelector(".traveller"),
+          rect = wheel.getBoundingClientRect();
+        return {
+          center: rect.top + rect.height / 2,
+          right: rect.right,
+          width: rect.width,
+          turn: wheel.style.getPropertyValue("--turn"),
+        };
+      }, y);
+    const start = await sample(0),
+      middle = await sample(1200),
+      end = await sample(100000);
+    assert.ok(start.width > 200 && middle.width < 55);
+    assert.ok(
+      middle.center > start.center &&
+        end.center > middle.center &&
+        end.center < 850,
+    );
+    assert.ok(end.right <= width && end.right > width - 40);
+    assert.notEqual(middle.turn, end.turn);
+    assert.equal((await sample(0)).width, start.width);
+  }
+});

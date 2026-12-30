@@ -1,0 +1,351 @@
+.hero {
+  --diameter: min(42vw, 65svh, calc(95svh - 250px));
+  --axis: 53svh;
+  --green: #b2f634;
+  --gutter: min(50px, 3.1vw);
+  padding: 0;
+  height: 100svh;
+  background: radial-gradient(
+    ellipse 52% 66% at 50% 51%,
+    #40464a 0%,
+    #21262a 41%,
+    #101316 70%,
+    #090b0d 100%
+  );
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 31% 4% at 50% calc(var(--axis) + var(--diameter) * 0.53),
+    #000e,
+    transparent 80%
+  );
+  opacity: var(--reveal, 1);
+}
+.heroEyebrow,
+.scrollHint {
+  text-transform: uppercase;
+  font:
+    500 11px "JetBrains Mono Variable",
+    monospace;
+  letter-spacing: 0.18em;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+}
+.heroEyebrow {
+  position: absolute;
+  top: calc(47px + (var(--axis) - var(--diameter) * 0.56) / 2);
+  translate: 0 -50%;
+  width: 100%;
+  color: #d3dbdf;
+}
+.heroEyebrow:before,
+.heroEyebrow:after {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--green);
+}
+.dial,
+.hub,
+.traveller {
+  position: absolute;
+  top: var(--axis);
+  left: 50%;
+  translate: -50% -50%;
+  width: var(--diameter);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.dial {
+  width: calc(var(--diameter) * 1.11);
+  border: 1px solid #ffffff25;
+  border-radius: 100%;
+  opacity: var(--reveal, 1);
+}
+.dial:before,
+.dial:after,
+.dial i,
+.dial b {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 100%;
+}
+.dial:before {
+  background: repeating-conic-gradient(
+    #ffffff66 0deg 0.23deg,
+    transparent 0.23deg 2.5deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent 95%,
+    black 95% 97%,
+    transparent 97%
+  );
+}
+.dial:after {
+  background: conic-gradient(
+    transparent 0deg 111deg,
+    var(--green) 111deg 139deg,
+    transparent 139deg 291deg,
+    var(--green) 291deg 319deg,
+    transparent 319deg
+  );
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(100% - 2px),
+    black calc(100% - 2px)
+  );
+}
+.dial i,
+.dial b {
+  inset: 50% auto auto 0;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  background: var(--green);
+  box-shadow: 0 0 12px #a3e63599;
+}
+.dial b {
+  left: 100%;
+}
+.traveller {
+  position: fixed;
+  z-index: 20;
+  will-change: transform;
+}
+.rubber {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--turn, 0deg));
+}
+.rubber img {
+  width: 100%;
+  height: 100%;
+  animation: roll 36s linear infinite;
+}
+@keyframes roll {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.traveller:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    #e6f5ff29,
+    transparent 27%,
+    #0003 46%,
+    #0009 86%
+  );
+  mask: url(/images/hero/tyre.webp) center / contain no-repeat;
+}
+.hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  width: calc(var(--diameter) * 0.57);
+  background: radial-gradient(#171b1d, #090b0c 57%, #000);
+  text-transform: uppercase;
+  font:
+    600 calc(var(--diameter) * 0.033) "Inter Variable",
+    sans-serif;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  opacity: var(--reveal, 1);
+}
+.hub span {
+  font:
+    800 calc(var(--diameter) * 0.214)/0.93 "Inter Variable",
+    sans-serif;
+  letter-spacing: -0.085em;
+  text-indent: -0.075em;
+  margin-bottom: 0.075em;
+}
+.motto {
+  position: absolute;
+  top: var(--axis);
+  translate: 0 -50%;
+  width: 100%;
+  padding: 0 5.2%;
+  display: flex;
+  justify-content: space-between;
+  font:
+    550 clamp(28px, 3.45vw, 84px)/1.07 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.06em;
+}
+.motto > div:last-child {
+  text-align: right;
+}
+.motto em,
+.scrollHint svg,
+.productJump svg {
+  color: var(--green);
+}
+.controls {
+  position: absolute;
+  z-index: 21;
+  bottom: 4.5svh;
+  left: 5.2%;
+  right: 5.2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.controls a,
+.controls button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.productJump {
+  font-size: 15px;
+  font-weight: 500;
+}
+.controls a:hover,
+.controls button:hover {
+  color: var(--green);
+}
+.controls button {
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  width: 44px;
+  justify-content: center;
+}
+.controls button svg {
+  width: 15px;
+  fill: currentColor;
+}
+.scrollHint {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  color: #d2d4d5;
+  font-size: 10px;
+}
+.scrollHint svg {
+  animation: bob 2s infinite;
+}
+.pathLine {
+  position: fixed;
+  top: var(--dock, 59vh);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + 12px);
+  background: #88919470;
+  width: 2px;
+  z-index: 19;
+  opacity: 0;
+  pointer-events: none;
+}
+.pathLine:before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #89ce19;
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+.docked .pathLine {
+  opacity: 1;
+}
+.docked .traveller:before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  background: var(--green);
+  border-radius: 50%;
+}
+.docked .rubber:after {
+  content: "";
+  position: absolute;
+  inset: 7% 48% auto;
+  height: 13%;
+  background: var(--green);
+}
+.docked img,
+.paused img,
+.paused .scrollHint svg {
+  animation-play-state: paused;
+}
+.paused .traveller {
+  position: absolute;
+}
+.paused .rubber {
+  transform: none;
+}
+.paused .pathLine {
+  display: none;
+}
+.paused {
+  --reveal: 1 !important;
+}
+@media (max-width: 800px) and (orientation: portrait), (max-aspect-ratio: 1/1) {
+  .hero {
+    --diameter: min(78vw, 46svh, max(170px, calc(77svh - 235px)));
+    --axis: 43svh;
+  }
+  .motto {
+    top: calc(var(--axis) + var(--diameter) * 0.56 + 9svh);
+    font-size: min(6.6vw, 4.2svh);
+    padding: 0 7%;
+  }
+  .heroEyebrow {
+    font-size: 9px;
+    gap: 10px;
+    top: calc(36px + (var(--axis) - var(--diameter) * 0.56) / 2);
+  }
+  .controls {
+    bottom: 3svh;
+  }
+  .productJump {
+    font-size: 13px;
+  }
+  .scrollHint {
+    font-size: 0;
+    gap: 0;
+    padding: 10px;
+  }
+  .scrollHint svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+@media (max-height: 700px) and (orientation: landscape) {
+  .hero {
+    --diameter: 54svh;
+    --axis: 56svh;
+  }
+  .heroEyebrow {
+    display: none;
+  }
+  .controls {
+    bottom: 1svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .traveller {
+    position: absolute;
+    transform: none !important;
+  }
+  .rubber {
+    transform: none;
+  }
+  .hero .pathLine,
+  .controls button {
+    display: none;
+  }
+  .hero {
+    --reveal: 1 !important;
+  }
+}

@@ -83,9 +83,7 @@ small:before {
 }
 .dark small,
 em,
-.rail span,
 .values svg,
-.rail a svg,
 .dark strong {
   color: var(--lime);
   font-style: normal;
@@ -136,7 +134,6 @@ header img {
 nav,
 nav button,
 .actions,
-.rail a,
 .tabs {
   display: flex;
   align-items: center;
@@ -225,12 +222,10 @@ header .btn {
   color: white;
   background: #10141745;
 }
-.outlineBtn:hover,
-.rail button:hover {
+.outlineBtn:hover {
   background: white;
   color: black;
 }
-.hero,
 .banner,
 .card,
 .photo,
@@ -240,22 +235,14 @@ header .btn {
   isolation: isolate;
   overflow: hidden;
 }
-.hero {
-  min-height: max(740px, 100svh);
-  display: flex;
-  align-items: center;
-  padding-block: 145px 126px;
-}
 img {
   object-fit: cover;
 }
-.hero > div:first-child,
 .banner > img,
 .card img,
 .values img {
   z-index: -2;
 }
-.hero:before,
 .banner:before,
 .card:before {
   position: absolute;
@@ -270,61 +257,6 @@ img {
       rgba(5, 10, 14, 0.13) 81%
     ),
     linear-gradient(#060b1099, transparent 28%, transparent 65%, #06090ddb);
-}
-.heroCopy > * {
-  animation: enter 0.8s both;
-}
-.heroCopy h1 {
-  animation-delay: 0.08s;
-  line-height: 1.055;
-}
-.heroCopy p {
-  animation-delay: 0.15s;
-  margin: 26px 0 36px;
-  font-size: clamp(17px, 1.28vw, 22px);
-  max-width: 32em;
-  line-height: 1.68;
-  color: #e1e5e9;
-}
-.heroCopy .actions {
-  animation-delay: 0.24s;
-}
-.rail {
-  position: absolute;
-  bottom: 5%;
-  left: var(--pad);
-  right: var(--pad);
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 500;
-}
-.rail a {
-  gap: 12px;
-}
-.rail a svg {
-  animation: bob 2s infinite;
-}
-.rail button {
-  border: 1px solid #ffffff80;
-  border-radius: 50%;
-  padding: 12px;
-}
-.rail button:first-of-type {
-  margin-left: 16px;
-}
-.rail button svg {
-  width: 20px;
-  height: 20px;
-}
-.track {
-  width: 110px;
-  height: 2px;
-  background: #ffffff50;
-}
-.track div {
-  background: var(--lime);
-  height: 100%;
-  transition: 0.4s;
 }
 .banner {
   padding-top: 175px;
@@ -561,12 +493,6 @@ main,
   .values {
     grid-template-columns: 1fr 1fr;
   }
-  .hero h1 {
-    font-size: 8vw;
-  }
-  .hero img {
-    object-position: 65% center;
-  }
 }
 @media (max-width: 800px) {
   .split {
@@ -596,11 +522,6 @@ main,
     width: 2px;
     background: #84cc16;
   }
-  .hero:before {
-    background:
-      linear-gradient(90deg, #050911ca, #05091150),
-      linear-gradient(#070e177a, transparent, #05090ede);
-  }
 }
 @media (max-width: 640px) {
   :root {
@@ -622,19 +543,6 @@ main,
   .hamb {
     margin-left: 12px;
   }
-  .hero {
-    min-height: max(680px, 100svh);
-    padding-block: 120px 108px;
-  }
-  .hero h1 {
-    font-size: 8.95vw;
-    letter-spacing: -0.065em;
-    line-height: 1.13;
-  }
-  .heroCopy p {
-    font-size: 16px;
-    margin: 23px 0 30px;
-  }
   small {
     font-size: 10px;
     letter-spacing: 0.11em;
@@ -654,25 +562,6 @@ main,
   }
   .actions svg {
     width: 16px;
-  }
-  .rail {
-    font-size: 9px;
-    letter-spacing: 0.06em;
-  }
-  .rail a {
-    gap: 6px;
-  }
-  .rail button {
-    padding: 9px;
-  }
-  .rail button:first-of-type {
-    margin-left: 0;
-  }
-  .track {
-    width: 34px;
-  }
-  .rail > div {
-    gap: 7px;
   }
   .values {
     display: block;

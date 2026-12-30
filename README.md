@@ -42,7 +42,7 @@ Supply secrets via the host's secret manager or ignored .env.local. Never prefix
 
 Set confirmed contact details, hours, map embed URL, WhatsApp digits, social URLs, history and leadership. Review product availability, intended applications, technical data, packaging, test reports and safety requirements. Populate product specs, sheet and packaging in the product mapping. Use public/documents for authorised files. Zero metrics and empty documents remain hidden. Review legal copy, consent, retention, regulatory obligations and access policies with the business before launch.
 
-The factory and material scenes are AI-generated illustrations made for this project, converted to local WebP files. No actual KT facility is depicted. The SVG is a temporary vector wordmark informed by the supplied reference. Replace with approved brand artwork, real photographs and optional factory video. Fonts are bundled locally via Fontsource packages under their included licences. Icons come from Lucide.
+The tyre cutout, factory and material scenes are AI-generated illustrations made for this project, converted to local WebP files. No actual KT facility is depicted. The SVG is a temporary vector wordmark informed by the supplied reference. Replace with approved brand artwork, real photographs and optional factory video. Fonts are bundled locally via Fontsource packages under their included licences. Icons come from Lucide.
 
 ## Build, validation and deployment
 

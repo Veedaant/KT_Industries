@@ -5,12 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
-  ArrowRight,
-  ArrowLeft,
   ChevronDown,
   Menu,
   X,
-  Mouse,
   Expand,
   Truck,
   Settings,
@@ -18,12 +15,7 @@ import {
   Droplets,
   Recycle,
 } from "lucide-react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 
 import {
   company as c,
@@ -146,73 +138,6 @@ export function Header() {
         {open ? <X /> : <Menu />}
       </button>
     </header>
-  );
-}
-const slides = [
-  [plant, "Pyrolysis facility"],
-  [tyres, "Waste tyre collection"],
-  [reactor, "Thermal processing"],
-];
-export function Hero() {
-  const [i, set] = useState(0),
-    reduce = useReducedMotion(),
-    { scrollY } = useScroll(),
-    y = useTransform(scrollY, [0, 1000], [0, 110]);
-  return (
-    <section className="hero dark">
-      <motion.div className="absolute inset-0" style={{ y: reduce ? 0 : y }}>
-        <Image
-          priority
-          fill
-          sizes="100vw"
-          key={i}
-          className="fade"
-          src={slides[i][0]}
-          alt={"Illustrative " + slides[i][1]}
-        />
-      </motion.div>
-      <div className="heroCopy">
-        <small>Industrial Resource Recovery</small>
-        <h1>
-          {c.tagline.split(". ")[0]}.<br />
-          <em>{c.tagline.split(". ")[1]}</em>
-        </h1>
-        <p>
-          KT Industries transforms end-of-life tyres into valuable industrial
-          resources through responsible pyrolysis technology and a commitment to
-          manufacturing excellence.
-        </p>
-        <div className="actions">
-          <Link className="btn" href="/products">
-            Explore Our Products <ArrowRight />
-          </Link>
-          <Link className="btn outlineBtn" href="/contact">
-            Partner With Us <ArrowUpRight />
-          </Link>
-        </div>
-      </div>
-      <div className="rail">
-        <a href="#intro">
-          <Mouse size={23} /> Scroll to explore
-        </a>
-        <div className="flex items-center gap-3">
-          <span aria-live="polite">0{i + 1}</span>
-          <div className="track">
-            <div style={{ width: ((i + 1) * 100) / 3 + "%" }} />
-          </div>
-          03{" "}
-          {[-1, 1].map((d) => (
-            <button
-              key={d}
-              aria-label={d < 0 ? "Previous image" : "Next image"}
-              onClick={() => set((i + d + 3) % 3)}
-            >
-              {d < 0 ? <ArrowLeft /> : <ArrowRight />}
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 export function Reveal({ src }: { src: string }) {

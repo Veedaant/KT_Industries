@@ -1,4 +1,5 @@
-import { Hero, Stats, Timeline } from "@/components/Interactive";
+import Hero from "@/components/Hero";
+import { Stats, Timeline } from "@/components/Interactive";
 import {
   Intro,
   Catalogue,
