@@ -32,7 +32,7 @@ Supply secrets via the host's secret manager or ignored .env.local. Never prefix
 
 ## Structure
 
-- src/app contains the homepage, [page] for the eight corporate and legal routes, products/[slug], admin, api/auth, api/enquiries, robots and sitemap.
+- src/app contains the homepage, [page] for the nine corporate and legal routes, products/[slug], admin, api/auth, api/enquiries, robots and sitemap.
 - src/components contains reusable server sections, interactive controls and form.
 - src/config/company.ts holds company, products, values, SEO, verified documents and metrics.
 - src/lib contains database, mail, auth, validation and metadata helpers.
@@ -64,3 +64,12 @@ The per-process limit allows eight attempts per ten minutes per scope, shared by
 With the production server running locally, run `npm test` in a second terminal. Set `CHROME_PATH` if Chromium is outside /usr/bin/chromium and `TEST_PORT` if the server uses a port other than 3000. These Playwright tests cover sitemap routes, image decoding, four viewport sizes, keyboard focus in nested menus, enquiry topics, quote validation and anonymous API access. They use the original product catalogue and do not require admin credentials or create records.
 
 Partnership and gas process enquiries collect business contact details and a message. Selecting a commercial product adds mandatory quantity, unit and delivery location fields. The API discards any stale shipping details when the topic changes to a non-commercial enquiry.
+
+### Pyrolysis walkthrough
+
+The landing page uses one lazy React Three Fiber canvas with Three.js geometry, Drei loaders, GSAP ScrollTrigger and Lenis. The seven navigation stops cover eight chapters because the tyre introduction and waste challenge share the first stop. Motion can be paused in favour of stills. Reduced motion, limited hardware, data saving and unavailable WebGL select the lightweight presentation. Optional Web Audio ambience consists of filtered noise and starts muted.
+
+- Edit the chapter text, preparation option, camera shots and verified operating specifications in `src/config/experience.ts`. The illustrative size reduction system can be changed to whole-tyre feeding. Verify the available photos, operating method and equipment with KT before publication.
+- The illustrative warehouse and stills in `public/images/story` were generated for this project. The still tyre is a render of the original procedural model with the previous tyre artwork on its sidewall. The 3D frame in `public/models/reactor.glb` is an original model. The Google Draco decoder files in `public/draco` come from Three.js and use the included Apache 2.0 licence.
+- The prebuilt GLB ships with the site. Model authors can regenerate the uncompressed geometry with `node scripts/reactor.mjs`. To recompress the result, install `@gltf-transform/core@4.5.1`, `@gltf-transform/extensions@4.5.1` and `draco3dgltf@1.5.9` in a separate tools directory and run a copy of `scripts/compress.mjs` there with the project root as working directory.
+- Test chapter navigation in both directions, product dialogs, keyboard access and the skip control with `npm test`. Also check the rendered lighting, chamber cutaway, pipeline and tank with WebGL enabled on the deployment device. The process is conceptual and the visuals are not an engineering simulation or operating instructions.

@@ -73,7 +73,8 @@ export function Header() {
       <Brand />
       <nav className={open ? "opened" : ""}>
         {Object.entries({ "": "Home", ...pages })
-          .slice(0, 7)
+          .slice(0, 8)
+          .sort(([a], [b]) => (a === "contact" ? 1 : b === "contact" ? -1 : 0))
           .map(([k, v]) => (
             <div key={k} className="relative flex items-center">
               <Link

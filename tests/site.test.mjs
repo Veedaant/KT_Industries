@@ -89,57 +89,61 @@ test("Anonymous visitors cannot read or edit enquiries", async () => {
   );
 });
 
-test("The tyre follows scroll to the footer and respects motion preferences", async () => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const wheel = page.locator(".traveller");
-  const image = wheel.locator("img");
-  assert.equal(
-    await image.evaluate((el) => getComputedStyle(el).animationName),
-    "none",
-  );
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  const pause = page.getByLabel("Pause tyre animation");
-  await pause.click();
-  assert.equal(
-    await image.evaluate((el) => getComputedStyle(el).animationPlayState),
-    "paused",
-  );
-  await page.getByLabel("Resume tyre animation").click();
-  assert.equal(
-    await image.evaluate((el) => getComputedStyle(el).animationPlayState),
-    "running",
-  );
-  for (const width of [1440, 375]) {
+test("Reduced-motion journey moves in both directions, opens product details and skips to contact", async () => {
+  for (const width of [1440, 768, 375]) {
     await page.setViewportSize({ width, height: 850 });
-    const sample = async (y) =>
-      page.evaluate(async (y) => {
-        window.scrollTo({ top: y, behavior: "instant" });
-        await new Promise((resolve) =>
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => requestAnimationFrame(resolve)),
-          ),
-        );
-        const wheel = document.querySelector(".traveller"),
-          rect = wheel.getBoundingClientRect();
-        return {
-          center: rect.top + rect.height / 2,
-          right: rect.right,
-          width: rect.width,
-          turn: wheel.style.getPropertyValue("--turn"),
-        };
-      }, y);
-    const start = await sample(0),
-      middle = await sample(1200),
-      end = await sample(100000);
-    assert.ok(start.width > 200 && middle.width < 55);
-    assert.ok(
-      middle.center > start.center &&
-        end.center > middle.center &&
-        end.center < 850,
-    );
-    assert.ok(end.right <= width && end.right > width - 40);
-    assert.notEqual(middle.turn, end.turn);
-    assert.equal((await sample(0)).width, start.width);
+    await page.goto("/");
+    const story = page.locator(".journey");
+    await page.waitForLoadState("networkidle");
+    assert.equal(await story.locator("canvas").count(), 0);
+    const jump = async (label, step) => {
+      await page.getByRole("button", { name: label, exact: true }).click();
+      await page.waitForSelector('.journey[data-step="' + step + '"]');
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+    };
+    await jump("Explore Our Process", 1);
+    await jump("Preparation", 2);
+    await jump("Pyrolysis", 3);
+    await jump("Condensation", 4);
+    await jump("Resource Recovery", 5);
+    for (const button of await page.locator(".samples button").all()) {
+      await button.click();
+      await page.getByRole("dialog").waitFor();
+      assert.match(
+        await page.locator("dialog a").getAttribute("href"),
+        /^\/products\/.+#quote$/,
+      );
+      await page.keyboard.press("Escape");
+    }
+    await jump("Sustainability", 6);
+    await jump("Contact", 7);
+    await jump("Waste Tyres", 0);
+    await page.getByText("Skip Animation").click();
+    await page.waitForFunction(() => document.activeElement.id === "company");
+    await page
+      .locator("#company form button[type=submit], #company form button")
+      .first()
+      .click();
+    await page.locator("#company [name=name][aria-invalid=true]").waitFor();
   }
+});
+test("A browser without WebGL retains the full chapter selector", async () => {
+  const light = await browser.newPage({
+    baseURL: "http://localhost:" + (process.env.TEST_PORT || 3000),
+  });
+  await light.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type === "webgl2" ? null : original.call(this, type, ...args);
+    };
+  });
+  await light.goto("/", { waitUntil: "networkidle" });
+  await light.locator(".journeyNav button").nth(2).click();
+  await light.waitForSelector('.journey[data-step="3"]');
+  assert.equal(await light.locator("canvas").count(), 0);
+  await light.close();
 });

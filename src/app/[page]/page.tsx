@@ -22,6 +22,10 @@ import Form from "@/components/Form";
 import { meta, breadcrumbs } from "@/lib/meta";
 type Props = { params: Promise<{ page: keyof typeof pages }> };
 const info = {
+  technology: [
+    reactor,
+    "Inside tyre pyrolysis, heat separates complex rubber compounds into smaller molecules in an oxygen-limited chamber.",
+  ],
   about: [
     plant,
     "Engineering value from end-of-life tyres through responsible manufacturing and industrial partnerships.",
@@ -108,6 +112,32 @@ export default async function Page({ params }: Props) {
           </section>
           <Stats />
           <Values />
+        </>
+      )}
+      {k === "technology" && (
+        <>
+          <section className="split">
+            <div>
+              <small>Thermal conversion</small>
+              <h2>Inside the reactor</h2>
+            </div>
+            <div>
+              <h3>Heat without conventional burning</h3>
+              <p>
+                Limiting oxygen lets heated rubber decompose into vapours, gas
+                and a carbon-rich solid. Steel reinforcement remains available
+                for separation.
+              </p>
+              <h3>Cooling and separation</h3>
+              <p>
+                As vapour cools, condensable compounds collect as liquid oil.
+                Gas that remains may be used for process heat in suitable
+                installations. Each material needs assessment against its
+                intended use.
+              </p>
+            </div>
+          </section>
+          <Timeline />
         </>
       )}
       {k === "products" && <Catalogue detail />}

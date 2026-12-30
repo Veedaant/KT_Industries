@@ -30,6 +30,7 @@ export const pages = {
   infrastructure: "Infrastructure",
   sustainability: "Sustainability",
   contact: "Contact",
+  technology: "Our Technology",
   privacy: "Privacy Policy",
   terms: "Terms and Conditions",
 };
