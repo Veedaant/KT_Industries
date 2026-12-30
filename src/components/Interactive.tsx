@@ -42,6 +42,8 @@ export function Brand() {
   );
 }
 export function Header() {
+  const menuButton = useRef<HTMLButtonElement>(null),
+    productButton = useRef<HTMLButtonElement>(null);
   const path = usePathname(),
     [solid, set] = useState(false),
     [open, toggle] = useState(false),
@@ -60,7 +62,14 @@ export function Header() {
     <header
       className={solid || open ? "solid" : ""}
       onKeyDown={(e) => {
-        if (e.key === "Escape") close();
+        if (e.key !== "Escape") return;
+        if (drop) {
+          show(false);
+          productButton.current?.focus();
+        } else if (open) {
+          close();
+          menuButton.current?.focus();
+        }
       }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) close();
@@ -89,6 +98,7 @@ export function Header() {
               {k === "products" && (
                 <>
                   <button
+                    ref={productButton}
                     aria-expanded={drop}
                     aria-label="Toggle products"
                     onClick={() => show(!drop)}
@@ -120,11 +130,13 @@ export function Header() {
         Get a Quote <ArrowUpRight />
       </Link>
       <button
+        ref={menuButton}
         className="hamb"
         aria-label="Toggle navigation"
         aria-expanded={open}
         onClick={() => {
-          toggle(!open);
+          if (open) return close();
+          toggle(true);
           if (!open)
             requestAnimationFrame(() =>
               document.querySelector<HTMLElement>("nav a")?.focus(),
@@ -211,7 +223,12 @@ export function Reveal({ src }: { src: string }) {
       whileInView={{ clipPath: ["inset(0 12% 0 0)", "inset(0 0% 0 0)"] }}
       viewport={{ once: true }}
     >
-      <Image fill src={src} alt="Illustrative production machinery" />
+      <Image
+        fill
+        sizes="(max-width: 800px) 90vw, 44vw"
+        src={src}
+        alt="Illustrative production machinery"
+      />
       <b>KT INDUSTRIES</b>
     </motion.div>
   );
@@ -281,14 +298,13 @@ export function Timeline() {
       target: ref,
       offset: ["start end", "center center"],
     }),
-    [i, set] = useState(2),
-    reduce = useReducedMotion();
+    [i, set] = useState(2);
   return (
     <section ref={ref}>
       <small>Our process</small>
       <h2>Technology That Transforms.</h2>
       <div className="steps">
-        <motion.div style={{ scaleX: reduce ? 1 : scrollYProgress }} />
+        <motion.div style={{ scaleX: scrollYProgress }} />
         {stages.map(([title], j) => {
           const Icon = [Truck, Settings, Flame, Droplets, Recycle][j];
           return (
@@ -320,6 +336,7 @@ export function Gallery({ items }: { items: string[][] }) {
       >
         <Image
           fill
+          sizes="90vw"
           key={i}
           className="fade"
           src={items[i][0]}

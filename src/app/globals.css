@@ -685,6 +685,9 @@ main,
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .steps > div {
+    transform: none !important;
+  }
   *,
   *::before,
   *::after {

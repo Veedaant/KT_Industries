@@ -1,7 +1,7 @@
 "use client";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { schema, Input, options, units } from "@/lib/validation";
+import { schema, Input, isQuote, options, units } from "@/lib/validation";
 import { useState } from "react";
 import Link from "next/link";
 const fields = {
@@ -17,17 +17,26 @@ const fields = {
 };
 export default function Form({ product = options[0] }: { product?: string }) {
   const {
+    control,
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<Input>({
     resolver: zodResolver(schema),
-    defaultValues: { product, website: "" },
+    defaultValues: {
+      product,
+      website: "",
+      quantity: "",
+      location: "",
+      unit: units[0],
+    },
   });
+  const quote = isQuote(useWatch({ control, name: "product" }));
   const [result, set] = useState("");
   return (
     <form
+      onChange={() => set("")}
       noValidate
       onSubmit={handleSubmit(async (data) => {
         set("");
@@ -53,6 +62,8 @@ export default function Form({ product = options[0] }: { product?: string }) {
     >
       <div className="grid gap-5 sm:grid-cols-2">
         {Object.entries(fields).map(([key, name]) => {
+          if (!quote && ["quantity", "unit", "location"].includes(key))
+            return null;
           const k = key as keyof typeof fields,
             props = {
               ...register(k),
@@ -60,12 +71,22 @@ export default function Form({ product = options[0] }: { product?: string }) {
               "aria-describedby": k + "-error",
             };
           return (
-            <label key={k} className={k === "message" ? "sm:col-span-2" : ""}>
-              {name}
+            <label
+              key={k}
+              className={
+                k === "message" || (!quote && k === "product")
+                  ? "sm:col-span-2"
+                  : ""
+              }
+            >
+              {k === "product" ? "Enquiry Topic" : name}
               {k === "message" ? (
                 <textarea rows={4} {...props} />
               ) : k === "product" || k === "unit" ? (
-                <select {...props}>
+                <select
+                  defaultValue={k === "product" ? product : units[0]}
+                  {...props}
+                >
                   {(k === "unit" ? units : options).map((v) => (
                     <option key={v}>{v}</option>
                   ))}
@@ -87,12 +108,20 @@ export default function Form({ product = options[0] }: { product?: string }) {
       </div>
       <input type="hidden" {...register("website")} />
       <label className="block my-6">
-        <input type="checkbox" {...register("consent")} /> I consent to
-        processing my details under the{" "}
+        <input
+          aria-invalid={!!errors.consent}
+          aria-describedby="consent-error"
+          type="checkbox"
+          {...register("consent")}
+        />{" "}
+        I consent to processing my details under the{" "}
         <Link className="underline" href="/privacy">
           Privacy Policy
         </Link>
-        .<span role="alert">{errors.consent?.message}</span>
+        .
+        <span id="consent-error" role="alert">
+          {errors.consent?.message}
+        </span>
       </label>
       <button className="btn" disabled={isSubmitting}>
         {isSubmitting ? "Submitting…" : "Submit Enquiry"}

@@ -1,3 +1,4 @@
+import { processTopic } from "@/lib/validation";
 import { products, reactor, tyres } from "@/config/company";
 import { notFound } from "next/navigation";
 import { Banner, Specs, Catalogue } from "@/components/Sections";
@@ -67,7 +68,7 @@ export default async function Page(props: Props) {
       </section>
       <section id="quote" className="split tint">
         <h2>{p.commercial ? "Request a Quote" : "Process enquiries"}</h2>
-        <Form product={p.commercial ? p.name : undefined} />
+        <Form product={p.commercial ? p.name : processTopic} />
       </section>
       <Catalogue exclude={p.id} />
     </>

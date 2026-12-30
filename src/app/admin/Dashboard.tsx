@@ -132,7 +132,13 @@ export default function Dashboard({ signed }: { signed: boolean }) {
             {r.company} · {r.product}
           </h3>
           <p>
-            {r.created.slice(0, 10)} · {r.quantity} {r.unit} · {r.location}
+            {r.created.slice(0, 10)}
+            {r.quantity && (
+              <>
+                {" "}
+                · {r.quantity} {r.unit} · {r.location}
+              </>
+            )}
           </p>
           <strong>
             {r.name} · {r.email} · {r.phone}

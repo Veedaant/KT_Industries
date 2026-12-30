@@ -34,7 +34,7 @@ export function Banner({
 }) {
   return (
     <section className="banner dark">
-      <Image fill src={image} alt="" priority />
+      <Image fill sizes="100vw" src={image} alt="" priority />
       <div>
         <small>{label}</small>
         <h1>{title}</h1>
@@ -106,7 +106,12 @@ export function Catalogue({ detail = false, exclude = "" }) {
           .map((p, i) => (
             <article key={p.id}>
               <Link className="card dark" href={"/products/" + p.slug}>
-                <Image fill src={p.image} alt={p.name} />
+                <Image
+                  fill
+                  sizes="(max-width: 767px) 90vw, 44vw"
+                  src={p.image}
+                  alt={p.name}
+                />
                 <div>
                   <small>
                     0{i + 1} / {p.category}
@@ -148,7 +153,14 @@ export function Values() {
           ][i];
           return (
             <div key={name}>
-              {i === 0 && <Image src={plant} fill alt="" />}
+              {i === 0 && (
+                <Image
+                  src={plant}
+                  fill
+                  sizes="(max-width: 1100px) 90vw, 44vw"
+                  alt=""
+                />
+              )}
               <Icon />
               <h3>{name}</h3>
               <p>{text}</p>

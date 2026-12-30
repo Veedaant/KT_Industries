@@ -58,3 +58,9 @@ Deploy the repository root on a Next.js Node host supporting route handlers and 
 Verify /sitemap.xml, /robots.txt and all listed pages. Test keyboard navigation, reduced motion and widths 375, 768, 1024 and 1440. Submit an invalid form, then a synthetic enquiry on a product route. Check the selected product, database record, mail receipt, administrator login, search, filters, CSV export, status persistence and logout. Verify an unauthenticated GET to /api/enquiries returns 401. Run Lighthouse on the production server.
 
 The per-process limit allows eight attempts per ten minutes per scope, shared by default. Configure a trusted proxy and distributed edge limits for production, including request body size limits. Monitor notification errors. Delivery occurs after database acceptance and has no automatic retry. The single-admin dashboard loads all records for filtering and CSV export. Add server pagination and background exports for high volumes.
+
+### Browser regression tests
+
+With the production server running locally, run `npm test` in a second terminal. Set `CHROME_PATH` if Chromium is outside /usr/bin/chromium and `TEST_PORT` if the server uses a port other than 3000. These Playwright tests cover sitemap routes, image decoding, four viewport sizes, keyboard focus in nested menus, enquiry topics, quote validation and anonymous API access. They use the original product catalogue and do not require admin credentials or create records.
+
+Partnership and gas process enquiries collect business contact details and a message. Selecting a commercial product adds mandatory quantity, unit and delivery location fields. The API discards any stale shipping details when the topic changes to a non-commercial enquiry.
