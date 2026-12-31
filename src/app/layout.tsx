@@ -45,7 +45,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p>{c.address}</p>
               <p>{c.hours}</p>
               {c.email && <a href={"mailto:" + c.email}>{c.email}</a>}
-              {c.phone && <a href={"tel:" + c.phone}>{c.phone}</a>}
+              {c.phone && <a href={"tel:" + c.phone.replaceAll(" ", "")}>{c.phone}</a>}
               {Object.entries(c.social).map(([k, v]) => (
                 <a key={k} href={v}>
                   {k}

@@ -6,8 +6,8 @@ export const company = {
   description:
     "Industrial resource recovery through tyre pyrolysis. Explore pyrolysis oil, carbon char and recovered steel wire from KT Industries.",
   address: "",
-  phone: "",
-  email: "",
+  phone: "+91 89566 75775",
+  email: "Kti010127@gmail.com",
   hours: "",
   whatsapp: "",
   map: "",

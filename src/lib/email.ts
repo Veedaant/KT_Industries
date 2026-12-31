@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { company } from "@/config/company";
 import type { Input } from "./validation";
 export async function notify(data: Input) {
   const {
@@ -7,8 +8,8 @@ export async function notify(data: Input) {
     SMTP_USER: user,
     SMTP_PASS: pass,
     SMTP_FROM: from,
-    ENQUIRY_TO: to,
   } = process.env;
+  const to = process.env.ENQUIRY_TO?.trim() || company.email;
   if (!host || !from || !to) throw Error("Missing notification settings");
   const port = Number(SMTP_PORT || 587);
   const transport = nodemailer.createTransport({

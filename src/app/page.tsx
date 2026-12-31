@@ -48,8 +48,8 @@ export default function Home() {
           </p>
           {c.address && <p>{c.address}</p>}
           {c.hours && <p>{c.hours}</p>}
-          {c.email && <a href={"mailto:" + c.email}>{c.email}</a>}
-          {c.phone && <a href={"tel:" + c.phone}>{c.phone}</a>}
+          {c.email && <a className="block w-fit" href={"mailto:" + c.email}>{c.email}</a>}
+          {c.phone && <a className="block w-fit" href={"tel:" + c.phone.replaceAll(" ", "")}>{c.phone}</a>}
           {c.map && <iframe title="Factory location" src={c.map} />}
           <Link href="/contact">Contact us ↗</Link>
         </div>

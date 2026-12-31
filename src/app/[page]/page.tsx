@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { UserRound } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, UserRound } from "lucide-react";
 import {
   company as c,
   pages,
@@ -86,23 +86,26 @@ export default async function Page({ params, searchParams }: Props & {
       />
       {k === "about" && (
         <>
-          <section className="split">
+          <section className="split companyPurpose" aria-label="Mission and vision">
             <div>
-              <small>Mission</small>
+              <small>Our mission</small>
               <h2>Give used tyres a productive next use.</h2>
-            </div>
-            <div>
               <p>
                 KT Industries works at the intersection of waste tyre recycling
                 and industrial supply. We focus on matching recovered materials
                 to the needs of manufacturers and recyclers.
               </p>
-              <h3>Our vision</h3>
+            </div>
+            <div>
+              <small>Our vision</small>
+              <h2>Give recovered materials equal consideration.</h2>
               <p>
-                A supply chain where buyers consider recovered materials
-                alongside virgin inputs, guided by testing, traceability and
-                safe handling.
+                We envision a supply chain where buyers use testing, traceability
+                and safe handling practices to compare recovered materials with
+                virgin inputs.
               </p>
+            </div>
+            {(c.history || c.leadership) && <div className="col-span-full">
               {c.history && (
                 <>
                   <h3>Company history</h3>
@@ -115,7 +118,7 @@ export default async function Page({ params, searchParams }: Props & {
                   <p>{c.leadership}</p>
                 </>
               )}
-            </div>
+            </div>}
           </section>
           <Stats />
           <Values />
@@ -204,8 +207,24 @@ export default async function Page({ params, searchParams }: Props & {
             </p>
             <p>{c.address}</p>
             <p>{c.hours}</p>
-            {c.email && <a href={"mailto:" + c.email}>{c.email}</a>}
-            {c.phone && <a href={"tel:" + c.phone}>{c.phone}</a>}
+            <div className="contactDetails">
+              {c.phone && (
+                <a href={"tel:" + c.phone.replaceAll(" ", "")}>
+                  <Phone size={18} aria-hidden />
+                  <strong>Contact</strong>
+                  <span>{c.phone}</span>
+                  <ArrowUpRight size={18} aria-hidden />
+                </a>
+              )}
+              {c.email && (
+                <a href={"mailto:" + c.email}>
+                  <Mail size={18} aria-hidden />
+                  <strong>Email</strong>
+                  <span>{c.email}</span>
+                  <ArrowUpRight size={18} aria-hidden />
+                </a>
+              )}
+            </div>
             {c.whatsapp && <a href={"https://wa.me/" + c.whatsapp}>WhatsApp</a>}
             {c.map && <iframe title="Factory location" src={c.map} />}
           </div>
