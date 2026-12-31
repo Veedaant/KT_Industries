@@ -21,7 +21,16 @@ export default async function Page(props: Props) {
   const p = await get(props);
   return (
     <>
-      <Banner title={p.name} label={p.category} image={p.image}>
+      <Banner
+        title={p.name}
+        label={p.category}
+        image={p.image}
+        video={
+          p.slug === "tyre-pyrolysis-oil"
+            ? "/videos/tyre-pyrolysis-oil-loop.mp4"
+            : undefined
+        }
+      >
         <p>{p.description}</p>
         <a className="btn" href="#quote">
           {p.commercial ? "Request a Quote" : "Ask about our process"}
