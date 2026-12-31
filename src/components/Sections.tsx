@@ -21,20 +21,24 @@ import {
   site,
 } from "@/config/company";
 import { Gallery, Reveal } from "./Interactive";
+import ProductBannerVideo from "./ProductBannerVideo";
 export function Banner({
   title,
   label,
   image,
+  video,
   children,
 }: {
   title: string;
   label: string;
   image: string;
+  video?: string;
   children?: React.ReactNode;
 }) {
   return (
     <section className="banner dark">
       <Image fill sizes="100vw" src={image} alt="" priority />
+      {video && <ProductBannerVideo src={video} />}
       <div>
         <small>{label}</small>
         <h1>{title}</h1>

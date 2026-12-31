@@ -70,7 +70,7 @@ export default async function Page({ params }: Props) {
   if (!Object.hasOwn(info, k)) notFound();
   return (
     <>
-      <Banner title={pages[k]} label={c.name} image={info[k][0]}>
+      <Banner title={pages[k]} label={c.name} image={info[k][0]} video={k === "products" ? "/videos/products-loop.mp4" : undefined}>
         <p>{info[k][1]}</p>
       </Banner>
       <script
