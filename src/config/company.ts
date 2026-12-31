@@ -14,6 +14,21 @@ export const company = {
   video: "",
   history: "",
   leadership: "",
+  // Place portraits in public/images and use paths like /images/founder-1.webp.
+  founders: [
+    {
+      name: "Sushant Tidke",
+      platform: "LinkedIn",
+      profile: "https://www.linkedin.com/in/tidkessinternational/",
+      image: "/images/sushant-portrait.webp",
+    },
+    {
+      name: "Vikram Kejdiwal",
+      platform: "Instagram",
+      profile: "https://www.instagram.com/_vikram_kejadiwal_/",
+      image: "/images/vikram-kejdiwal.jpg",
+    },
+  ],
   social: {} as Record<string, string>,
   documents: {} as Record<string, string>,
   stats: {
@@ -30,7 +45,6 @@ export const pages = {
   infrastructure: "Infrastructure",
   sustainability: "Sustainability",
   contact: "Contact",
-  technology: "Our Technology",
   privacy: "Privacy Policy",
   terms: "Terms and Conditions",
 };
@@ -75,7 +89,7 @@ export const products = [
     description,
     category,
     application,
-    image: "/images/products/" + id + ".webp",
+    image: "/images/products/" + id + "-hd.webp",
     available: true,
     commercial: id !== "gas",
     specs: {} as Record<string, string>,
@@ -84,8 +98,8 @@ export const products = [
   }))
   .filter((p) => p.available);
 export const plant = "/images/hero/plant.webp",
-  tyres = "/images/process/tyres.webp",
-  reactor = "/images/infrastructure/reactor.webp",
+  tyres = "/images/process/tyres-hd.webp",
+  reactor = "/images/infrastructure/reactor-hd.webp",
   storage = "/images/infrastructure/storage.webp",
   lab = "/images/infrastructure/lab.webp",
   site = "/images/sustainability/site.webp";

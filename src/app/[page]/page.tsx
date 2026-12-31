@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
+import { UserRound } from "lucide-react";
 import {
   company as c,
   pages,
@@ -19,13 +21,10 @@ import {
 } from "@/components/Sections";
 import { Timeline, Stats } from "@/components/Interactive";
 import Form from "@/components/Form";
+import { tyreTopic } from "@/lib/validation";
 import { meta, breadcrumbs } from "@/lib/meta";
 type Props = { params: Promise<{ page: keyof typeof pages }> };
 const info = {
-  technology: [
-    reactor,
-    "Inside tyre pyrolysis, heat separates complex rubber compounds into smaller molecules in an oxygen-limited chamber.",
-  ],
   about: [
     plant,
     "Engineering value from end-of-life tyres through responsible manufacturing and industrial partnerships.",
@@ -65,12 +64,20 @@ export async function generateMetadata({ params }: Props) {
   if (!Object.hasOwn(info, k)) notFound();
   return meta("/" + k, pages[k], info[k][1], info[k][0]);
 }
-export default async function Page({ params }: Props) {
+export default async function Page({ params, searchParams }: Props & {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { page: k } = await params;
+  const selling = k === "contact" && (await searchParams).topic === "old-tyres";
   if (!Object.hasOwn(info, k)) notFound();
   return (
     <>
-      <Banner title={pages[k]} label={c.name} image={info[k][0]} video={k === "products" ? "/videos/products-loop.mp4" : undefined}>
+      <Banner
+        title={pages[k]}
+        label={c.name}
+        image={info[k][0]}
+        video={k === "products" || k === "about" ? `/videos/${k}-loop.mp4` : undefined}
+      >
         <p>{info[k][1]}</p>
       </Banner>
       <script
@@ -112,32 +119,40 @@ export default async function Page({ params }: Props) {
           </section>
           <Stats />
           <Values />
-        </>
-      )}
-      {k === "technology" && (
-        <>
-          <section className="split">
-            <div>
-              <small>Thermal conversion</small>
-              <h2>Inside the reactor</h2>
-            </div>
-            <div>
-              <h3>Heat without conventional burning</h3>
-              <p>
-                Limiting oxygen lets heated rubber decompose into vapours, gas
-                and a carbon-rich solid. Steel reinforcement remains available
-                for separation.
-              </p>
-              <h3>Cooling and separation</h3>
-              <p>
-                As vapour cools, condensable compounds collect as liquid oil.
-                Gas that remains may be used for process heat in suitable
-                installations. Each material needs assessment against its
-                intended use.
-              </p>
+          <section aria-labelledby="founders-title">
+            <small>Leadership</small>
+            <h2 id="founders-title">Our founders</h2>
+            <div className="founders">
+              {c.founders.map((founder) => (
+                <article key={founder.profile}>
+                  <div className="founderPortrait">
+                    {founder.image ? (
+                      <Image
+                        src={founder.image}
+                        alt={founder.name}
+                        fill
+                        sizes="(max-width: 640px) 90vw, (max-width: 860px) 42vw, 340px"
+                      />
+                    ) : (
+                      <UserRound size={72} strokeWidth={1} aria-hidden />
+                    )}
+                  </div>
+                  <div>
+                    <h3>{founder.name}</h3>
+                    <a
+                      className="btn"
+                      href={founder.profile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Contact ${founder.name} on ${founder.platform}`}
+                    >
+                      Contact on {founder.platform} ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
             </div>
           </section>
-          <Timeline />
         </>
       )}
       {k === "products" && <Catalogue detail />}
@@ -181,10 +196,11 @@ export default async function Page({ params }: Props) {
         <section id="quote" className="split">
           <div>
             <small>Business enquiries</small>
-            <h2>Get a Quote</h2>
+            <h2>{selling ? "Sell your old tyres" : "Get a Quote"}</h2>
             <p>
-              Tell us what you need, where you need it and your preferred
-              delivery schedule.
+              {selling
+                ? "We accept old tyres. Share your contact details, tyre count and pickup location so our team can discuss your offer."
+                : "Tell us what you need, where you need it and your preferred delivery schedule."}
             </p>
             <p>{c.address}</p>
             <p>{c.hours}</p>
@@ -193,7 +209,7 @@ export default async function Page({ params }: Props) {
             {c.whatsapp && <a href={"https://wa.me/" + c.whatsapp}>WhatsApp</a>}
             {c.map && <iframe title="Factory location" src={c.map} />}
           </div>
-          <Form />
+          <Form key={selling ? "tyres" : "quote"} product={selling ? tyreTopic : undefined} />
         </section>
       )}
       {k === "privacy" && (

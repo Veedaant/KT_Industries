@@ -4,6 +4,7 @@ import { company as c } from "@/config/company";
 import Form from "@/components/Form";
 import Link from "next/link";
 import { Stats } from "@/components/Interactive";
+import { X } from "lucide-react";
 export const metadata = meta(
   "/",
   "Tyre Pyrolysis & Industrial Resource Recovery",
@@ -12,6 +13,20 @@ export default function Home() {
   return (
     <>
       <PyrolysisExperience />
+      <button
+        type="button"
+        className="tyreNotice"
+        popoverTarget="tyre-offer"
+        aria-label="Sell your old tyres"
+      />
+      <aside id="tyre-offer" popover="auto" aria-labelledby="tyre-title">
+        <button type="button" popoverTarget="tyre-offer" popoverTargetAction="hide" aria-label="Close">
+          <X size={18} />
+        </button>
+        <h3 id="tyre-title">We accept old tyres</h3>
+        <p>Tell us how many tyres you have and where they’re located.</p>
+        <Link className="btn" href="/contact?topic=old-tyres#quote">Enquiry ↗</Link>
+      </aside>
       <section id="company" tabIndex={-1} className="split">
         <div>
           <small>About KT Industries</small>
@@ -24,7 +39,7 @@ export default function Home() {
           </p>
           <div className="companyLinks">
             <Link href="/about">About us ↗</Link>
-            <Link href="/technology">Our technology ↗</Link>
+            <Link href="/process">Our process ↗</Link>
             <Link href="/infrastructure">Industrial capabilities ↗</Link>
           </div>
           <p>

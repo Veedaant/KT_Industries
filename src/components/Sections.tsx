@@ -112,7 +112,7 @@ export function Catalogue({ detail = false, exclude = "" }) {
               <Link className="card dark" href={"/products/" + p.slug}>
                 <Image
                   fill
-                  sizes="(max-width: 767px) 90vw, 44vw"
+                  unoptimized
                   src={p.image}
                   alt={p.name}
                 />

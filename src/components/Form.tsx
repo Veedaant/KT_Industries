@@ -1,7 +1,7 @@
 "use client";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { schema, Input, isQuote, options, units } from "@/lib/validation";
+import { schema, Input, isQuote, options, units, tyreTopic } from "@/lib/validation";
 import { useState } from "react";
 import Link from "next/link";
 const fields = {
@@ -32,7 +32,9 @@ export default function Form({ product = options[0] }: { product?: string }) {
       unit: units[0],
     },
   });
-  const quote = isQuote(useWatch({ control, name: "product" }));
+  const topic = useWatch({ control, name: "product" });
+  const quote = isQuote(topic);
+  const selling = topic === tyreTopic;
   const [result, set] = useState("");
   return (
     <form
@@ -79,9 +81,12 @@ export default function Form({ product = options[0] }: { product?: string }) {
                   : ""
               }
             >
-              {k === "product" ? "Enquiry Topic" : name}
+              {k === "product" ? "Enquiry Topic" :
+                selling && k === "company" ? "Company Name (optional)" :
+                selling && k === "email" ? "Email" :
+                selling && k === "message" ? "Tyre details" : name}
               {k === "message" ? (
-                <textarea rows={4} {...props} />
+                <textarea rows={4} placeholder={selling ? "Number of tyres, type, condition and pickup location" : undefined} {...props} />
               ) : k === "product" || k === "unit" ? (
                 <select
                   defaultValue={k === "product" ? product : units[0]}

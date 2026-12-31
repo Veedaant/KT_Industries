@@ -62,14 +62,27 @@ export default async function Page(props: Props) {
           ]),
         }}
       />
-      <section className="split">
+      <section className="split productOverview">
         <div>
           <small>Applications</small>
+          <h2>{p.category}</h2>
           <p>{p.application}</p>
           <Specs p={p} />
+          <h3>{p.commercial ? "What to include in your quote request" : "What to include in your enquiry"}</h3>
+          <ul>
+            {p.commercial && <li>Quantity, delivery location and preferred delivery date</li>}
+            <li>{{
+              oil: "Your intended use and limits for flash point, viscosity and sulphur",
+              char: "Your intended application and limits for ash and moisture",
+              wire: "Your recycling process and acceptable levels of rubber residue",
+              gas: "Your reactor type and how you plan to use the recovered heat",
+            }[p.id]}</li>
+            <li>Any test reports or technical documents you need for review</li>
+          </ul>
         </div>
         <div>
           <Gallery
+            thumbnails
             items={[
               [p.image, p.name],
               [tyres, "Feedstock"],
@@ -79,7 +92,12 @@ export default async function Page(props: Props) {
         </div>
       </section>
       <section id="quote" className="split tint">
-        <h2>{p.commercial ? "Request a Quote" : "Process enquiries"}</h2>
+        <div>
+          <h2>{p.commercial ? "Request a Quote" : "Process enquiries"}</h2>
+          <p>Enquiring about {p.name}? {p.commercial
+            ? "Use the message field to share your delivery schedule and any specifications your team needs us to review."
+            : "Describe your process and the questions you’d like our team to answer."}</p>
+        </div>
         <Form product={p.commercial ? p.name : processTopic} />
       </section>
       <Catalogue exclude={p.id} />

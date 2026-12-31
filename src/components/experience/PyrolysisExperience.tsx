@@ -215,11 +215,8 @@ export default function PyrolysisExperience() {
               Our approach <ArrowUpRight />
             </Link>
           ) : (
-            <Link
-              className="more"
-              href={index === 3 ? "/technology" : "/process"}
-            >
-              {index === 3 ? "Our technology" : "Process overview"}
+            <Link className="more" href="/process">
+              Process overview
               <ArrowUpRight />
             </Link>
           )}

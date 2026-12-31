@@ -129,7 +129,9 @@ header.solid {
   background: #0c0e10fa;
 }
 header img {
-  width: clamp(150px, 13vw, 210px);
+  display: block;
+  width: clamp(150px, 12vw, 180px);
+  height: auto;
 }
 nav,
 nav button,
@@ -283,6 +285,131 @@ img {
   gap: 7%;
   align-items: center;
 }
+.founders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+.founders article {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.founderPortrait {
+  position: relative;
+  margin-bottom: 20px;
+  isolation: isolate;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  background: #f1f2f0;
+  color: #677163;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.founderPortrait img {
+  object-fit: cover;
+  object-position: center 25%;
+  mix-blend-mode: multiply;
+}
+.founderPortrait img[src*="vikram-kejdiwal"] {
+  filter: brightness(1.06);
+}
+.founders .btn {
+  margin-top: 18px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .founders {
+    grid-template-columns: minmax(0, 340px);
+  }
+}
+.tyreNotice,
+#tyre-offer {
+  position: fixed;
+  inset: auto max(16px, 2vw) calc(20px + env(safe-area-inset-bottom)) auto;
+  margin: 0;
+}
+.tyreNotice {
+  z-index: 40;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #181b1c 15%, var(--lime) 16% 20%, #303536 21% 27%, #0c0e10 28% 32%, #292c2d 33% 48%, #111 49% 56%, transparent 57%),
+    repeating-conic-gradient(#101213 0deg 9deg, #45494a 9deg 13deg, #181a1b 13deg 18deg);
+  box-shadow: 0 0 0 2px var(--lime), 0 4px 16px #0005;
+  cursor: pointer;
+}
+.tyreNotice::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid #111;
+}
+#tyre-offer {
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  width: min(330px, 90vw);
+  padding: 22px;
+  background: #101410;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px #0004;
+}
+#tyre-offer button {
+  float: right;
+  padding: 4px;
+  cursor: pointer;
+}
+#tyre-offer h3 {
+  font-size: 21px;
+}
+#tyre-offer p {
+  color: #e0e5df;
+  margin: 12px 0 18px;
+}
+#quote {
+  scroll-margin-top: 80px;
+}
+#company {
+  align-items: start;
+}
+#company > div:first-child {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+}
+#company :is(h2, p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+#company h2 {
+  max-width: 16ch;
+  text-wrap: balance;
+}
+#company .companyLinks {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+#company :is(.companyLinks, div:first-child) > a[href^="/"] {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-inline-start: -10px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: background-color 160ms ease;
+}
+#company :is(.companyLinks, div:first-child) > a[href^="/"]:is(:hover, :focus-visible) {
+  background-color: var(--lime);
+  color: #101410;
+}
 .photo {
   min-height: 430px;
 }
@@ -415,6 +542,67 @@ img {
 .gallery {
   width: 100%;
   height: clamp(280px, 40vw, 660px);
+}
+.productOverview,
+#quote.split {
+  align-items: start;
+}
+.productOverview h2 {
+  font-size: clamp(32px, 3vw, 54px);
+  margin-bottom: 16px;
+}
+.productOverview h3 {
+  font-size: 22px;
+  line-height: 1.25;
+}
+.productOverview :is(th, td) {
+  padding: 12px 10px 12px 0;
+  vertical-align: top;
+}
+.productOverview th {
+  width: 32%;
+}
+.productOverview ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin-top: 14px;
+  color: #495463;
+}
+.productOverview li {
+  margin-bottom: 8px;
+}
+.productOverview li::marker {
+  color: #568500;
+}
+.productOverview .gallery {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 6px;
+}
+.productThumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.productThumbs button {
+  border: 2px solid transparent;
+  padding: 3px 3px 8px;
+  border-radius: 6px;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 600;
+}
+.productThumbs button[aria-pressed="true"] {
+  border-color: var(--lime);
+  background: white;
+}
+.productThumbs img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  margin-bottom: 8px;
+  border-radius: 3px;
 }
 .gallery svg,
 dialog button {

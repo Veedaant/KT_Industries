@@ -295,7 +295,7 @@ export function Timeline() {
     </section>
   );
 }
-export function Gallery({ items }: { items: string[][] }) {
+export function Gallery({ items, thumbnails = false }: { items: string[][]; thumbnails?: boolean }) {
   const [i, set] = useState(0),
     ref = useRef<HTMLDialogElement>(null);
   return (
@@ -307,7 +307,8 @@ export function Gallery({ items }: { items: string[][] }) {
       >
         <Image
           fill
-          sizes="90vw"
+          unoptimized={thumbnails}
+          sizes={thumbnails ? undefined : "90vw"}
           key={i}
           className="fade"
           src={items[i][0]}
@@ -315,15 +316,16 @@ export function Gallery({ items }: { items: string[][] }) {
         />
         <Expand />
       </button>
-      <div className="tabs">
-        {items.map(([, name], j) => (
+      <div className={thumbnails ? "productThumbs" : "tabs"}>
+        {items.map(([src, name], j) => (
           <button key={name} aria-pressed={i === j} onClick={() => set(j)}>
-            {name}
+            {thumbnails && <Image src={src} alt="" width={240} height={112} />}
+            {thumbnails && j === 0 ? "Product" : name}
           </button>
         ))}
       </div>
       <dialog ref={ref}>
-        <Image width={1600} height={900} src={items[i][0]} alt={items[i][1]} />
+        <Image unoptimized={thumbnails} width={1600} height={900} src={items[i][0]} alt={items[i][1]} />
         <button aria-label="Close" onClick={() => ref.current?.close()}>
           <X />
         </button>
