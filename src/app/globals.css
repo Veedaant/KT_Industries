@@ -310,6 +310,23 @@ img {
     grid-template-rows: subgrid;
   }
 }
+@media (min-width: 801px) {
+  .qualityOverview > div:nth-child(-n + 2) {
+    grid-row: 1 / 5;
+  }
+}
+.qualityOverview a {
+  justify-self: start;
+  text-decoration-color: #84cc16;
+}
+.split:has(> h3 + p) {
+  align-items: baseline;
+  row-gap: 10px;
+}
+.split > h3 + p {
+  margin: 0;
+  line-height: 1.7;
+}
 .founders {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 340px));
@@ -567,6 +584,84 @@ img {
 .gallery {
   width: 100%;
   height: clamp(280px, 40vw, 660px);
+}
+.facilitySection {
+  --gallery-width: min(100%, 840px, max(560px, 96svh));
+  padding-block: clamp(48px, 5vw, 88px);
+}
+.facilitySection > :is(small, h2) {
+  width: var(--gallery-width);
+  max-width: none;
+  margin-inline: auto;
+}
+.facilitySection > small {
+  margin-bottom: 16px;
+}
+.facilitySection > h2 {
+  font-size: clamp(32px, 3.6vw, 56px);
+  margin-bottom: clamp(24px, 2.5vw, 36px);
+}
+.facilitySection + section {
+  padding-top: clamp(32px, 3vw, 56px);
+}
+.facilityTrack::after {
+  content: "";
+  display: block;
+  height: 135svh;
+}
+.facilityFrame {
+  position: sticky;
+  top: 100px;
+}
+.facilityGallery img {
+  transition: opacity 400ms ease;
+}
+.facilityGallery img[aria-hidden="true"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+  .facilityTrack::after {
+    height: 0;
+  }
+  .facilityGallery img {
+    transition: none;
+  }
+}
+.facilityGallery {
+  display: block;
+  width: var(--gallery-width);
+  margin-inline: auto;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+}
+.facilityGallery + .tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: var(--gallery-width);
+  margin: 20px auto 0;
+  gap: 12px;
+  align-items: stretch;
+}
+@media (max-width: 800px) {
+  .facilityGallery + .tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .facilityGallery + .tabs button {
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+  .facilityGallery svg {
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+  }
+}
+.facilityGallery ~ dialog img {
+  width: min(96vw, 163.5vh, 1672px);
+  height: auto;
 }
 .contactDetails {
   max-width: 500px;

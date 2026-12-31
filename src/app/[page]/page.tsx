@@ -172,20 +172,27 @@ export default async function Page({ params, searchParams }: Props & {
         </>
       )}
       {["process", "infrastructure"].includes(k) && (
-        <section className="split">
-          <h2>Safety & quality</h2>
+        <section className="split companyPurpose qualityOverview" aria-label="Safety and quality">
           <div>
+            <small>Safety</small>
+            <h2>Manage processing risks.</h2>
             <p>
-              Controlled heating, safe gas handling and appropriate storage are
-              critical to reducing risk. Operators must manage emissions and
-              residues under applicable environmental requirements.
+              Safe processing requires controlled heating, careful gas handling
+              and appropriate storage. Operators must manage emissions and
+              residues in line with environmental requirements.
             </p>
+          </div>
+          <div>
+            <small>Quality</small>
+            <h2>Check material quality.</h2>
             <p>
-              Production planning starts with feedstock quality. Sampling and
-              comparing recovered materials against buyer specifications helps
-              determine their suitability. Contact us for current capabilities
-              and testing information.
+              Production planning starts with the quality of incoming tyres.
+              Testing samples against buyer specifications helps determine
+              whether recovered materials suit their intended use.
             </p>
+            <a className="font-semibold underline underline-offset-4" href="/contact#quote">
+              Ask about testing and specifications ↗
+            </a>
           </div>
         </section>
       )}
@@ -232,20 +239,42 @@ export default async function Page({ params, searchParams }: Props & {
         </section>
       )}
       {k === "privacy" && (
-        <section>
-          <h2>Enquiry data</h2>
-          <p>
-            We store your contact details, company, order requirements, message
-            and consent to assess and respond to your request. Authorised staff
-            and hosting, database and email providers may process these details.
-            We retain them as needed for business and legal obligations.
-          </p>
-          <p>
-            We limit repeated requests to prevent abuse and use a session cookie
-            for administrators. To withdraw consent or request access,
-            correction or deletion, submit a general enquiry identifying the
-            original request.
-          </p>
+        <section className="split companyPurpose" aria-label="Privacy and enquiries">
+          <div>
+            <small>Enquiry data</small>
+            <h2>How we use your information</h2>
+            <div className="grid gap-4">
+              <p>
+                We store your contact details, company, order requirements,
+                message and consent to assess and respond to your request.
+              </p>
+              <p>
+                Authorised staff and our hosting, database and email providers
+                may process these details. We retain them as needed for business
+                and legal obligations.
+              </p>
+            </div>
+          </div>
+          <div>
+            <small>Privacy requests</small>
+            <h2>How to access or update your data</h2>
+            <div className="grid gap-4">
+              <p>
+                To withdraw consent or request access, correction or deletion,
+                submit a general enquiry identifying your original request.
+              </p>
+              <a className="btn justify-self-start" href="/contact#quote">
+                Submit a privacy request ↗
+              </a>
+            </div>
+          </div>
+          <div className="col-span-full border-t border-black/20 pt-6">
+            <h3>Site security and cookies</h3>
+            <p>
+              We limit repeated requests to prevent abuse and use a session
+              cookie for administrators.
+            </p>
+          </div>
         </section>
       )}
       {k === "terms" && (

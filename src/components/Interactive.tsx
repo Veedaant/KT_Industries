@@ -295,20 +295,79 @@ export function Timeline() {
     </section>
   );
 }
+function FacilityGallery({ items }: { items: string[][] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  function measure() {
+    if (!track.current || !frame.current) return;
+    const distance = track.current.offsetHeight - frame.current.offsetHeight;
+    const start = track.current.getBoundingClientRect().top -
+      parseFloat(getComputedStyle(frame.current).top);
+    return { distance, start };
+  }
+
+  useEffect(() => {
+    function update() {
+      const bounds = measure();
+      if (!bounds?.distance) return;
+      const progress = Math.min(1, Math.max(0, -bounds.start / bounds.distance));
+      setActive(Math.round(progress * (items.length - 1)));
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [items.length]);
+
+  function select(index: number) {
+    const bounds = measure();
+    if (!bounds?.distance) {
+      setActive(index);
+      return;
+    }
+    window.scrollBy({ top: bounds.start + bounds.distance * index / (items.length - 1) });
+  }
+
+  return (
+    <div className="facilityTrack" ref={track}>
+      <div className="facilityFrame" ref={frame}>
+        <div className="gallery facilityGallery">
+          {items.map(([src, name], index) => (
+            <Image key={src} fill unoptimized src={src} alt={name}
+              aria-hidden={active !== index} />
+          ))}
+        </div>
+        <div className="tabs">
+          {items.map(([, name], index) => (
+            <button key={name} aria-pressed={index === active} onClick={() => select(index)}>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Gallery({ items, thumbnails = false }: { items: string[][]; thumbnails?: boolean }) {
   const [i, set] = useState(0),
     ref = useRef<HTMLDialogElement>(null);
+  if (!thumbnails) return <FacilityGallery items={items} />;
   return (
     <>
       <button
-        className="gallery"
+        className={thumbnails ? "gallery" : "gallery facilityGallery"}
         aria-label="Expand image"
         onClick={() => ref.current?.showModal()}
       >
         <Image
           fill
-          unoptimized={thumbnails}
-          sizes={thumbnails ? undefined : "90vw"}
+          unoptimized
           key={i}
           className="fade"
           src={items[i][0]}
@@ -325,7 +384,7 @@ export function Gallery({ items, thumbnails = false }: { items: string[][]; thum
         ))}
       </div>
       <dialog ref={ref}>
-        <Image unoptimized={thumbnails} width={1600} height={900} src={items[i][0]} alt={items[i][1]} />
+        <Image unoptimized width={1600} height={900} src={items[i][0]} alt={items[i][1]} />
         <button aria-label="Close" onClick={() => ref.current?.close()}>
           <X />
         </button>

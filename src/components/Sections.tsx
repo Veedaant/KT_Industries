@@ -177,7 +177,7 @@ export function Values() {
 }
 export function Facility() {
   return (
-    <section>
+    <section className="facilitySection">
       <small>Infrastructure · Illustrative gallery</small>
       <h2>Where Engineering Meets Industry.</h2>
       <Gallery

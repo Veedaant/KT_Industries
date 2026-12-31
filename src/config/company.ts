@@ -100,8 +100,8 @@ export const products = [
 export const plant = "/images/hero/plant.webp",
   tyres = "/images/process/tyres-hd.webp",
   reactor = "/images/infrastructure/reactor-hd.webp",
-  storage = "/images/infrastructure/storage.webp",
-  lab = "/images/infrastructure/lab.webp",
+  storage = "/images/infrastructure/storage-hd.webp",
+  lab = "/images/infrastructure/lab-hd.webp",
   site = "/images/sustainability/site.webp";
 export const values = [
   [
