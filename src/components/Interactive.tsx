@@ -15,7 +15,7 @@ import {
   Droplets,
   Recycle,
 } from "lucide-react";
-import { motion, useScroll } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 
 import {
   company as c,
@@ -219,33 +219,78 @@ const stages = [
   ],
 ];
 export function Timeline() {
-  const ref = useRef(null),
-    { scrollYProgress } = useScroll({
-      target: ref,
-      offset: ["start end", "center center"],
-    }),
-    [i, set] = useState(0);
+  const track = useRef<HTMLDivElement>(null);
+  const [i, set] = useState(0);
+  const stickyTop = 96;
+  const { scrollYProgress } = useScroll({
+    target: track,
+    offset: [`start ${stickyTop}px`, `end ${stickyTop}px`],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (progress) => {
+    if (!track.current?.offsetHeight) return;
+    set(Math.min(stages.length - 1, Math.floor(progress * stages.length)));
+  });
+
+  function jumpToStage(index: number) {
+    const bounds = track.current?.getBoundingClientRect();
+    if (!bounds?.height) {
+      set(index);
+      return;
+    }
+    window.scrollTo({
+      top:
+        window.scrollY +
+        bounds.top -
+        stickyTop +
+        bounds.height * ((index + 0.5) / stages.length),
+    });
+  }
+
   return (
-    <section ref={ref}>
-      <small>Our process</small>
-      <h2>Technology That Transforms.</h2>
-      <div className="steps">
-        <motion.div style={{ scaleX: scrollYProgress }} />
-        {stages.map(([title], j) => {
-          const Icon = [Truck, Settings, Flame, Droplets, Recycle][j];
-          return (
-            <button key={title} aria-pressed={i === j} onClick={() => set(j)}>
-              <Icon /> 0{j + 1} · {title}
-            </button>
-          );
-        })}
-      </div>
-      <div className="split dark p-8 fade" key={i} aria-live="polite">
-        <div>
-          <h3>{stages[i][0]}</h3>
-          <p>{stages[i][1]}</p>
+    <section>
+      <div className="timeline">
+        <div className="timeline-track" ref={track} aria-hidden="true" />
+        <div className="timeline-panel" style={{ top: stickyTop }}>
+          <small>Our process</small>
+          <h2>Technology That Transforms.</h2>
+          <div className="steps">
+            <motion.div
+              style={{ scaleX: scrollYProgress }}
+              aria-hidden="true"
+            />
+            {stages.map(([title], j) => {
+              const Icon = [Truck, Settings, Flame, Droplets, Recycle][j];
+              return (
+                <button
+                  key={title}
+                  aria-pressed={i === j}
+                  onClick={() => jumpToStage(j)}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>
+                    0{j + 1}
+                    <span className="timeline-step-title"> · {title}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="split dark timeline-detail" aria-live="polite">
+            <div key={i} className="fade">
+              <h3>{stages[i][0]}</h3>
+              <p>{stages[i][1]}</p>
+            </div>
+            <Image
+              key={stages[i][2]}
+              className="fade"
+              src={stages[i][2]}
+              width={600}
+              height={300}
+              alt=""
+            />
+          </div>
         </div>
-        <Image src={stages[i][2]} width={600} height={300} alt={stages[i][0]} />
       </div>
     </section>
   );
