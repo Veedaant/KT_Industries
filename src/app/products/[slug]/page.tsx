@@ -6,6 +6,11 @@ import { Gallery } from "@/components/Interactive";
 import Form from "@/components/Form";
 import { meta, breadcrumbs } from "@/lib/meta";
 type Props = { params: Promise<{ slug: string }> };
+const bannerVideos: Partial<Record<string, string>> = {
+  "tyre-pyrolysis-oil": "/videos/tyre-pyrolysis-oil-loop.mp4",
+  "carbon-char": "/videos/carbon-char-loop.mp4",
+};
+
 export function generateStaticParams() {
   return products.map(({ slug }) => ({ slug }));
 }
@@ -25,11 +30,7 @@ export default async function Page(props: Props) {
         title={p.name}
         label={p.category}
         image={p.image}
-        video={
-          p.slug === "tyre-pyrolysis-oil"
-            ? "/videos/tyre-pyrolysis-oil-loop.mp4"
-            : undefined
-        }
+        video={bannerVideos[p.slug]}
       >
         <p>{p.description}</p>
         <a className="btn" href="#quote">
