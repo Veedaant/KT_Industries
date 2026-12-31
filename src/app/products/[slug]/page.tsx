@@ -10,6 +10,7 @@ const bannerVideos: Partial<Record<string, string>> = {
   "tyre-pyrolysis-oil": "/videos/tyre-pyrolysis-oil-loop.mp4",
   "carbon-char": "/videos/carbon-char-loop.mp4",
   "recovered-steel-wire": "/videos/recovered-steel-wire-loop.mp4",
+  "pyrolysis-gas": "/videos/pyrolysis-gas-loop.mp4",
 };
 
 export function generateStaticParams() {
